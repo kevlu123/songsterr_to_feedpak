@@ -12,7 +12,7 @@ import os
 import re
 import shutil
 import subprocess
-import sys
+import signal
 import tempfile
 import traceback
 import zipfile
@@ -23,6 +23,9 @@ import ffmpeg
 import httpx
 import yaml
 import yt_dlp
+
+# Close quickly on Ctrl+C
+signal.signal(signal.SIGINT, signal.SIG_DFL)
 
 # songsterr_to_feedpak version number to be embedded in the feedpak manifest
 CONFIG_SONGSTERR_TO_FEEDPAK_VERSION = "1.0.1"
