@@ -213,15 +213,17 @@ def _get_search_url(query: str, from_index: int, count: int) -> str:
     return f"https://www.songsterr.com/api/search?pattern={query}&size={count}&from={from_index}"
 
 async def _fetch(url) -> str:
-    print(f"Fetching {url}")
-    async with httpx.AsyncClient() as client:
-        response = await client.get(url, follow_redirects=True)
-        return response.text
+    return (await _fetch_bytes(url)).decode("utf-8")
 
 async def _fetch_bytes(url) -> bytes:
     print(f"Fetching {url}")
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Encoding': 'identity',
+    }
     async with httpx.AsyncClient() as client:
-        response = await client.get(url, follow_redirects=True)
+        response = await client.get(url, follow_redirects=True, headers=headers)
         return response.content
 
 class _SongData(NamedTuple):
@@ -367,6 +369,8 @@ class SongsterrSongSearchResult(NamedTuple):
     tracks: list[SongsterrTrackSearchResult]
 
 def _extract_songsterr_search_results(json_text: str) -> list[SongsterrSongSearchResult]:
+    if "403 Forbidden" in json_text:
+        raise ValueError("Songsterr 403 Forbidden.")
     search_results = json.loads(json_text)
     results = []
     for result in search_results["records"]:
