@@ -938,11 +938,11 @@ def _get_title_retune_suffix(mp3: Mp3) -> str:
     if semitones == 0:
         return f" ({_sign_string(cents)}c)"
 
-    steps_str = "step" if abs(semitones) == 1 else "steps"
+    semitones_str = "semitone" if abs(semitones) == 1 else "semitones"
     if cents == 0:
-        return f" ({_sign_string(semitones)} {steps_str})"
+        return f" ({_sign_string(semitones)} {semitones_str})"
     else:
-        return f" ({_sign_string(semitones)} {steps_str}, {_sign_string(cents)}c)"
+        return f" ({_sign_string(semitones)} {semitones_str}, {_sign_string(cents)}c)"
 
 def build_feedpak_manifest(song: SongsterrSong, mp3: Mp3) -> dict:
     def get_instrument_type(instrument: int) -> Optional[str]:
