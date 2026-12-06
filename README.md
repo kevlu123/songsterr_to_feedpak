@@ -50,7 +50,17 @@ python3 songsterr_to_feedpak.py download "master of puppets"
 
 # Troubleshooting
 
-If you run into any problems not covered here, raise an issue.
+## Songsterr blocking requests
+
+Raise an issue and I will fix it.
+
+In the meantime, you can try modifying `_fetch_bytes()` to use different
+HTTP headers. If accessing Songsterr from the browser works, you can mimic
+your browser's HTTP headers:
+
+- Open developer tools and go to the network tab
+- Load the songsterr website
+- Click on a request and see what request headers it sends
 
 ## Audio is not synchronised with the notes
 

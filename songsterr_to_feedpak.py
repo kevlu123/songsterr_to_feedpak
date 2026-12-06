@@ -221,6 +221,10 @@ async def _fetch_bytes(url) -> bytes:
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Encoding': 'identity',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+        'Sec-Fetch-Site': 'none',
+        'Sec-Fetch-User': '?1',
     }
     async with httpx.AsyncClient() as client:
         response = await client.get(url, follow_redirects=True, headers=headers)
@@ -256,6 +260,8 @@ def _extract_song_data(html_text: str) -> _SongData:
 
     if "Too Many Requests" in html_text:
         raise ValueError("Songsterr API rate limit exceeded.")
+    if "We see unusual traffic from your network. Confirm you are human to continue." in html_text:
+        raise ValueError("Songsterr API received captcha.")
     soup = bs4.BeautifulSoup(html_text, "html.parser")
     state = soup.find(id="state")
     if state is None:
